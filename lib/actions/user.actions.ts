@@ -1,27 +1,25 @@
 "use server";
 
-import { clerkClient } from "@clerk/clerk-sdk-node";
-
-import { liveblocks } from "../liveblocks";
+import { clerkClient } from "@clerk/nextjs/server";
+import { requireRoomAccess } from "../auth";
 import { parseStringify } from "../utils";
 
 // Объединяем Liveblocks + Clerk
 export const getDocumentUsersWithDecorations = async ({
   roomId,
-  currentUser,
   text,
 }: {
   roomId: string;
-  currentUser: string;
   text: string;
 }) => {
   try {
 
-    const room = await liveblocks.getRoom(roomId);
+    const { user, room } = await requireRoomAccess(roomId, "read");
+    const client = await clerkClient();
 
 
     let emails = Object.keys(room.usersAccesses).filter(
-      (email) => email !== currentUser
+      (email) => email !== user.email
     );
 
     if (text.length) {
@@ -37,7 +35,7 @@ export const getDocumentUsersWithDecorations = async ({
     const users = await Promise.all(
       emails.map(async (email) => {
         try {
-          const { data } = await clerkClient.users.getUserList({
+          const { data } = await client.users.getUserList({
             emailAddress: [email],
           });
 
