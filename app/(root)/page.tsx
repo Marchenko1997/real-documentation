@@ -14,9 +14,7 @@ const Home = async () => {
   const clerkUser = await currentUser();
   if (!clerkUser) redirect("/sign-in");
 
-  const roomDocuments = await getDocuments(
-    clerkUser.emailAddresses[0].emailAddress
-  );
+  const roomDocuments = await getDocuments();
 
 
   const mappedDocuments: AppRoomData[] =
@@ -45,10 +43,7 @@ const Home = async () => {
         <div className="document-list-container">
           <div className="document-list-title">
             <h3 className="text-28-semibold">All documents</h3>
-            <AddDocumentBtn
-              userId={clerkUser.id}
-              email={clerkUser.emailAddresses[0].emailAddress}
-            />
+            <AddDocumentBtn />
           </div>
           <ul className="document-ul">
             {mappedDocuments.map(({ id, metadata, createdAt }) => (
@@ -86,10 +81,7 @@ const Home = async () => {
             height={40}
             className="mx-auto"
           />
-          <AddDocumentBtn
-            userId={clerkUser.id}
-            email={clerkUser.emailAddresses[0].emailAddress}
-          />
+          <AddDocumentBtn />
         </div>
       )}
     </main>

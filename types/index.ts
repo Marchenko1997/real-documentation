@@ -22,11 +22,6 @@ declare type RoomMetadata = {
   title: string;
 };
 
-declare type CreateDocumentParams = {
-  userId: string;
-  email: string;
-};
-
 declare type User = {
   id: string;
   name: string;
@@ -40,7 +35,6 @@ declare type ShareDocumentParams = {
   roomId: string;
   email: string;
   userType: UserType;
-  updatedBy: User;
 };
 
 declare type HeaderProps = {
@@ -67,11 +61,6 @@ declare type UserTypeSelectorParams = {
   userType: string;
   setUserType: React.Dispatch<React.SetStateAction<UserType>>;
   onClickHandler?: (value: string) => void;
-};
-
-declare type AddDocumentBtnProps = {
-  userId: string;
-  email: string;
 };
 
 declare type DeleteModalProps = { roomId: string };

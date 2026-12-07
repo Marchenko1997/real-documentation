@@ -35,17 +35,18 @@ const CollaborativeRoom = ({
       try {
         if (documentTitle !== roomMetadata?.title) {
           await updateDocument(roomId, documentTitle);
-          setEditing(false);
         }
       } catch (error) {
         console.error("Error updating title:", error);
       } finally {
+        setEditing(false);
         setLoading(false);
       }
     }
   };
 
   useEffect(() => {
+    if (!editing) return;
     const handleClickOutside = (e: MouseEvent) => {
       if (
         containerRef.current &&
@@ -59,7 +60,7 @@ const CollaborativeRoom = ({
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [roomId, documentTitle]);
+  }, [editing, roomId, documentTitle]);
 
   useEffect(() => {
     if (editing && inputRef.current) {

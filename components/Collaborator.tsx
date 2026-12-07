@@ -27,7 +27,6 @@ const Collaborator = ({
       roomId,
       email,
       userType: type as UserType,
-      updatedBy: user,
     });
     setLoading(false);
   };

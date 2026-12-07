@@ -22,7 +22,6 @@ const Provider = ({ children }: { children: ReactNode }) => {
 
         const roomUsers = await getDocumentUsersWithDecorations({
           roomId,
-          currentUser: clerkUser.emailAddresses[0].emailAddress!,
           text,
         });
 

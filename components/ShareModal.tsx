@@ -56,7 +56,6 @@ export const ShareModal: React.FC<ShareModalProps> = ({
         roomId,
         email,
         userType: userType as any,
-        updatedBy: user.info,
       });
 
       toast.success(`Invitation sent ✅ (${email})`);

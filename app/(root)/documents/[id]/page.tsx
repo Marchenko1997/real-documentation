@@ -10,10 +10,7 @@ const Document = async ({ params: { id } }: SearchParamProps) => {
 
   const currentEmail = clerkUser.emailAddresses?.[0]?.emailAddress;
 
-  const room = await getDocument({
-    roomId: id,
-    userEmail: currentEmail!,
-  });
+  const room = await getDocument(id);
   if (!room) redirect("/");
 
   const usersAccesses = room.usersAccesses ?? {};
@@ -21,7 +18,6 @@ const Document = async ({ params: { id } }: SearchParamProps) => {
 
   const usersData = await getDocumentUsersWithDecorations({
     roomId: id,
-    currentUser: currentEmail!,
     text: "",
   });
 
