@@ -7,4 +7,5 @@ const resourceUrl =
 export const mcpAuthOptions = {
   resourceUrl,
   requiredScopes: ["profile", "email"],
+  discoverable: false,
 } satisfies McpAuthOptions;
