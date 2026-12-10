@@ -17,12 +17,38 @@ Work together, share ideas instantly, and manage access all in one place!
 - 👀 **Role-based access** — editors & viewers with permissions
 - 🎨 **Modern UI/UX** — built with [TailwindCSS](https://tailwindcss.com) and ShadCN UI
 - ☁️ **Deployed on Vercel** — fast, scalable, and production-ready
+- 🤖 **MCP server** — AI assistants (Claude, Cursor) connect via OAuth and work with your documents
+
+---
+
+## 🤖 MCP Server
+
+LiveDocs exposes a remote [Model Context Protocol](https://modelcontextprotocol.io) server at `/mcp`, so AI assistants can access a user's documents on their behalf.
+
+- **Transport:** Streamable HTTP via [`mcp-handler`](https://github.com/vercel/mcp-handler)
+- **Auth:** Clerk OAuth with dynamic client registration ([`@clerk/mcp-tools`](https://github.com/clerk/mcp-tools)); tokens are checked for the `aud` claim, so a token issued for another app is rejected
+- **Discovery:** protected resource metadata (RFC 9728) at `/.well-known/oauth-protected-resource/mcp`
+- **Access control:** every tool runs the same room permission checks as the web app
+
+| Tool | Description |
+|---|---|
+| `list_documents` | Lists the documents the signed-in user can access |
+
+**Connect from Claude Code:**
+
+```bash
+claude mcp add --transport http livedocs http://localhost:3000/mcp
+```
+
+Then run `/mcp`, select `livedocs` and authenticate with your LiveDocs account.
+
+Setup: set `MCP_RESOURCE_URL` (e.g. `http://localhost:3000/mcp`) and register the same URL in Clerk Dashboard under **Agents → MCP servers**.
 
 ---
 
 ## 🛠 Tech Stack
 
-- **Framework:** [Next.js 14](https://nextjs.org) (App Router)
+- **Framework:** [Next.js 16](https://nextjs.org) (App Router), React 19
 - **Auth:** [Clerk](https://clerk.com)
 - **Collaboration:** [Liveblocks](https://liveblocks.io)
 - **UI:** ShadCN UI, [TailwindCSS](https://tailwindcss.com)
