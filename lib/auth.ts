@@ -13,12 +13,18 @@ export async function requireUser() {
   };
 }
 
-/** Returns the user and room if the user has the required access level, or throws. */
-export async function requireRoomAccess(roomId: string, level: "read" | "write") {
-  const user = await requireUser();
+/** Returns the room if the email has the required access level, or throws. */
+export async function checkRoomAccess(email: string, roomId: string, level: "read" | "write") {
   const room = await liveblocks.getRoom(roomId);
-  const access: readonly string[] = room.usersAccesses[user.email] ?? [];
+  const access: readonly string[] = room.usersAccesses[email] ?? [];
   if (access.length === 0) throw new Error("Forbidden");
   if (level === "write" && !access.includes("room:write")) throw new Error("Forbidden");
+  return room;
+}
+
+/** Returns the signed-in user and room if the user has the required access level, or throws. */
+export async function requireRoomAccess(roomId: string, level: "read" | "write") {
+  const user = await requireUser();
+  const room = await checkRoomAccess(user.email, roomId, level);
   return { user, room };
 }
