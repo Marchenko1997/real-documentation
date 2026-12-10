@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 
 import { Inter as FontSans } from "next/font/google";
-import { dark } from "@clerk/themes";
+import { dark } from "@clerk/ui/themes";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Provider from "../components/Provider";
@@ -27,11 +27,12 @@ export default function RootLayout({
   return (
     <ClerkProvider
       appearance={{
-        baseTheme: dark,
+        theme: dark,
         variables: { colorPrimary: "#3371FF", fontSize: "16px" },
       }}
       signInUrl="/sign-in"
       signUpUrl="/sign-up"
+      afterSignOutUrl="/sign-in"
     >
       <html lang="en" suppressHydrationWarning>
         <body
