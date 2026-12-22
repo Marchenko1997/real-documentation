@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { currentUser } from "@clerk/nextjs/server";
-import { SignedIn, UserButton } from "@clerk/nextjs";
+import { Show, UserButton } from "@clerk/nextjs";
 import Header from "@/components/Header";
 import AddDocumentBtn from "@/components/AddDocumentBtn";
 import { redirect } from "next/navigation";
@@ -33,9 +33,9 @@ const Home = async () => {
       <Header className="sticky left-0 top-0">
         <div className="flex items-center gap-2 lg:gap-4">
           <Notifications />
-          <SignedIn>
+          <Show when="signed-in">
             <UserButton />
-          </SignedIn>
+          </Show>
         </div>
       </Header>
 

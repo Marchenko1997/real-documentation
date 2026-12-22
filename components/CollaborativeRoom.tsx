@@ -7,7 +7,7 @@ import Loader from "./Loader";
 import Header from "./Header";
 import { Input } from "./ui/input";
 import Image from "next/image";
-import { SignInButton, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { Show, SignInButton, UserButton } from "@clerk/nextjs";
 import ActiveCollaborators from "./ActiveCollaborators";
 import { Editor } from "./editor/Editor";
 import { ShareModal } from "./ShareModal";
@@ -119,12 +119,12 @@ const CollaborativeRoom = ({
                   currentUserType === "creator" ? "editor" : currentUserType
                 }
               />
-              <SignedOut>
+              <Show when="signed-out">
                 <SignInButton />
-              </SignedOut>
-              <SignedIn>
+              </Show>
+              <Show when="signed-in">
                 <UserButton />
-              </SignedIn>
+              </Show>
             </div>
           </Header>
 
