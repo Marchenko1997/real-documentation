@@ -33,6 +33,7 @@ LiveDocs exposes a remote [Model Context Protocol](https://modelcontextprotocol.
 | Tool | Description |
 |---|---|
 | `list_documents` | Lists the documents the signed-in user can access |
+| `read_document` | Returns a document's title and content as Markdown |
 
 **Connect from Claude Code:**
 
